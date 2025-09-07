@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 2px solid #40E0D0;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #40E0D0;
+    text-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #C0C0C0;
+    font-style: italic;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.input-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(64, 224, 208, 0.3);
+    text-align: center;
+}
+
+.date-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Wrapper for date input to ensure proper positioning */
+.date-input-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.date-input-container label {
+    font-size: 1.2em;
+    color: #40E0D0;
+    font-weight: bold;
+}
+
+#birthDate {
+    padding: 12px 40px 12px 20px; /* 40px right padding for icon positioning */
+    border: 2px solid #40E0D0;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #e0e0e0;
+    font-size: 1.1em;
+    width: 200px;
+    position: relative;
+    cursor: pointer;
+}
+
+#birthDate:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(64, 224, 208, 0.5);
+}
+
+/* Bright Calendar Icon Styling - WebKit browsers (Chrome, Safari, Edge) */
+#birthDate::-webkit-calendar-picker-indicator {
+    background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2340E0D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>') no-repeat center;
+    background-size: 18px 18px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin-left: 8px;
+    filter: brightness(1.8) drop-shadow(0 0 8px rgba(64, 224, 208, 0.8));
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+#birthDate::-webkit-calendar-picker-indicator:hover {
+    filter: brightness(2.2) drop-shadow(0 0 14px rgba(64, 224, 208, 0.9));
+    transform: scale(1.1);
+}
+
+/* Firefox calendar icon styling */
+#birthDate::-moz-calendar-picker-indicator {
+    background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2340E0D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>') no-repeat center;
+    background-size: 18px 18px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    filter: brightness(1.8) drop-shadow(0 0 8px rgba(64, 224, 208, 0.8));
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+#birthDate::-moz-calendar-picker-indicator:hover {
+    filter: brightness(2.2) drop-shadow(0 0 14px rgba(64, 224, 208, 0.9));
+    transform: scale(1.1);
+}
+
+#calculateBtn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #40E0D0 0%, #008080 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+#calculateBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(64, 224, 208, 0.4);
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+.visualization-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(64, 224, 208, 0.2);
+}
+
+#vectorChart {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(64, 224, 208, 0.3));
+}
+
+.results-panel {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(64, 224, 208, 0.3);
+}
+
+/* Collapsible panel styles */
+.collapsible-panel {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(64, 224, 208, 0.3);
+    margin-bottom: 15px;
+}
+
+.panel-header:hover {
+    background: rgba(64, 224, 208, 0.1);
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin: 0 -10px 15px -10px;
+}
+
+.panel-header h3 {
+    margin: 0;
+    color: #40E0D0;
+    transition: color 0.3s ease;
+}
+
+.toggle-icon {
+    font-size: 1.2em;
+    color: #40E0D0;
+    transition: transform 0.3s ease, color 0.3s ease;
+    user-select: none;
+    min-width: 20px;
+    text-align: center;
+}
+
+.panel-header:hover .toggle-icon {
+    color: #FFD700;
+    transform: scale(1.1);
+}
+
+.panel-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    opacity: 0;
+    padding: 0;
+}
+
+.panel-content.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 15px 0 0 0;
+}
+
+.panel-content.collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+}
+
+.toggle-icon.collapsed {
+    transform: rotate(-90deg);
+}
+
+/* Animation for smooth transitions */
+.collapsible-panel .panel-content {
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.3s ease,
+                padding 0.3s ease;
+}
+
+.results-panel h3 {
+    color: #40E0D0;
+}
+
+.raw-results {
+    margin-bottom: 20px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-label {
+    font-weight: bold;
+    color: #C0C0C0;
+}
+
+.result-value {
+    color: #40E0D0;
+    font-weight: bold;
+}
+
+
+
+
+.interpretation_giga {
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+.interpretation_giga-content {
+    font-size: 14px;
+}
+
+.interpretation_giga-content h4 {
+    color: #40E0D0;
+    margin: 20px 0 10px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.interpretation_giga-content h5 {
+    margin: 8px 0 5px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+.interpretation {
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+.interpretation-content {
+    font-size: 14px;
+}
+
+.interpretation-content h4 {
+    color: #40E0D0;
+    margin: 20px 0 10px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.interpretation-content h5 {
+    margin: 8px 0 5px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.vector-description {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    transition: background 0.3s ease;
+}
+
+.vector-description:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.vector-description p {
+    font-size: 13px;
+    margin: 5px 0;
+    color: #d0d0d0;
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    border: 1px solid #40E0D0;
+    max-width: 250px;
+}
+
+.tooltip.visible {
+    opacity: 1;
+}
+
+/* Vector styles */
+.vector-line {
+    stroke-width: 3;
+    transition: stroke-width 0.3s ease;
+}
+
+.vector-line:hover {
+    stroke-width: 5;
+}
+
+.vector-endpoint {
+    transition: r 0.3s ease;
+}
+
+.vector-endpoint:hover {
+    r: 8;
+}
+
+.vector-label {
+    font-family: 'Georgia', serif;
+    font-size: 12px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+.center-point {
+    filter: drop-shadow(0 0 8px rgba(64, 224, 208, 0.8));
+}
+
+.center-label {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: #40E0D0;
+    text-shadow: 0 0 5px rgba(64, 224, 208, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .visualization-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .date-input-container {
+        flex-direction: column;
+    }
+    
+    #birthDate {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    /* Mobile collapsible panels */
+    .panel-header {
+        padding: 10px 5px;
+    }
+    
+    .panel-header:hover {
+        margin: 0 -5px 15px -5px;
+        padding: 10px 5px;
+    }
+    
+    .toggle-icon {
+        font-size: 1.4em;
+        min-width: 24px;
+    }
+    
+    .results-panel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #vectorChart {
+        width: 100%;
+        height: 300px;
+    }
+    
+    .results-panel {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    /* Enhanced mobile touch targets */
+    .panel-header {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 12px 8px;
+    }
+    
+    .toggle-icon {
+        font-size: 1.5em;
+        min-width: 28px;
+        min-height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
